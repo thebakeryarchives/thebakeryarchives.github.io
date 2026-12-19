@@ -1,1 +1,506 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090908">
+<title>The Bakery Archives</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #090908;
+  --panel: #11110f;
+  --gold: #c5a66a;
+  --bright: #ead7a5;
+  --muted: #888174;
+  --line: rgba(197,166,106,.22);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: #e8e1d3;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(145,111,49,.12), transparent 48%),
+    radial-gradient(ellipse at 90% 70%, rgba(145,111,49,.05), transparent 40%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,9,8,.88);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--bright);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.nav-links a:hover { color: var(--bright); }
+
+.hero {
+  min-height: 650px;
+  height: calc(100vh - 76px);
+  max-height: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.hero-content {
+  animation: appear 1.5s ease both;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 27px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(55px, 10vw, 112px);
+  line-height: .95;
+  letter-spacing: 2px;
+  color: var(--bright);
+  margin: 0;
+}
+
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 30px;
+  line-height: 2;
+}
+
+.gold-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 35px auto;
+}
+
+.explore {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: 14px 27px;
+  color: var(--bright);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.explore:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.scroll-note {
+  position: absolute;
+  bottom: 30px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 9s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .6; }
+  85% { opacity: .4; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+  padding: 110px 10%;
+  max-width: 1250px;
+  margin: auto;
+  scroll-margin-top: 75px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--bright);
+  margin: 12px 0;
+}
+
+.about-content {
+  max-width: 690px;
+  margin: auto;
+  text-align: center;
+  line-height: 2.2;
+  font-size: 13px;
+  color: #aaa397;
+}
+
+.about-content strong {
+  color: var(--bright);
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tile {
+  background: linear-gradient(145deg, #151410, #0d0d0b);
+  border: 1px solid var(--line);
+  padding: 38px 25px;
+  min-height: 205px;
+  transition: .4s;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+  border-color: rgba(234,215,165,.55);
+  background: #17150f;
+}
+
+.tile-number {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.tile h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: var(--bright);
+  font-weight: 400;
+  margin: 18px 0 10px;
+}
+
+.tile p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.quote {
+  text-align: center;
+  padding: 75px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 30px auto;
+  max-width: 850px;
+}
+
+.quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 5vw, 42px);
+  font-style: italic;
+  color: var(--bright);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.quote small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.link-list {
+  max-width: 650px;
+  margin: auto;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--line);
+  transition: .3s;
+}
+
+.link-item:hover { padding-left: 18px; }
+
+.link-item span:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  color: var(--bright);
+}
+
+.link-item span:last-child {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+@media(max-width: 700px) {
+  nav { padding: 0 5%; height: 65px; }
+  .logo { font-size: 20px; }
+  .nav-links { gap: 12px; font-size: 8px; letter-spacing: 1px; }
+  .hero { min-height: 600px; height: 85vh; }
+  section { padding: 80px 7%; }
+  .grid { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 40px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">THE BAKERY ARCHIVES</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#writing">Writing</a>
+    <a href="#links">Links</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">A personal collection</div>
+    <h1>The Bakery <span>Archives</span></h1>
+    <div class="gold-line"></div>
+    <p class="hero-description">
+      A little world of my own.<br>
+      Collected thoughts, interests and everything in between.
+    </p>
+    <a href="#about" class="explore">Enter the archives</a>
+  </div>
+  <div class="scroll-note">Scroll to discover</div>
+</header>
+
+<section id="about">
+  <div class="section-heading">
+    <small>01 / Introduction</small>
+    <h2>A little about me</h2>
+  </div>
+  <div class="about-content">
+    Welcome to my little corner of the internet.
+    <br><br>
+    I'm someone who enjoys games, creative expression,
+    poetry and the little details that make life interesting.
+    I appreciate kindness, curiosity, good conversations
+    and people who aren't afraid to be themselves.
+    <br><br>
+    This is a place for my thoughts, interests,
+    favourite things and little pieces of my world.
+    <br><br>
+    <strong>Take your time looking around.</strong>
+  </div>
+</section>
+
+<div class="quote">
+  <p>"Some things are worth keeping,<br>even if only in words."</p>
+  <small>From the archives</small>
+</div>
+
+<section id="interests">
+  <div class="section-heading">
+    <small>02 / Personal collection</small>
+    <h2>Things I enjoy</h2>
+  </div>
+
+  <div class="grid">
+    <article class="tile">
+      <div class="tile-number">01</div>
+      <h3>Gaming</h3>
+      <p>Fighting games, horror, adventures and discovering new worlds. Always room for another match.</p>
+    </article>
+
+    <article class="tile">
+      <div class="tile-number">02</div>
+      <h3>Writing</h3>
+      <p>Poetry, personal thoughts, stories and putting feelings into words.</p>
+    </article>
+
+    <article class="tile">
+      <div class="tile-number">03</div>
+      <h3>Roleplay</h3>
+      <p>Characters, imagination, interesting stories and creating little worlds together.</p>
+    </article>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="section-heading">
+    <small>03 / Written pieces</small>
+    <h2>The writing room</h2>
+  </div>
+
+  <div class="about-content">
+    A collection of thoughts, poems and words.
+    <br><br>
+    Some things are easier to write than to say.
+    This is where those things find a place.
+    <br><br>
+    <em>More pages coming soon...</em>
+  </div>
+</section>
+
+<section id="links">
+  <div class="section-heading">
+    <small>04 / Find me elsewhere</small>
+    <h2>Elsewhere</h2>
+  </div>
+
+  <div class="link-list">
+    <!-- Replace the # symbols with your actual profile URLs. -->
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <span>Discord</span>
+      <span>VISIT ↗</span>
+    </a>
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <span>Steam</span>
+      <span>VISIT ↗</span>
+    </a>
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <span>More of my world</span>
+      <span>SOON</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>THE BAKERY ARCHIVES</strong>
+  <br>
+  A little world, preserved in its own way.
+  <br><br>
+  © <span id="year"></span> · Made with care
+</footer>
+
+<script>
+// Floating golden particles
+for (let i = 0; i < 24; i++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.left = Math.random() * 100 + 'vw';
+  particle.style.top = (60 + Math.random() * 60) + 'vh';
+  particle.style.animationDelay = Math.random() * 9 + 's';
+  particle.style.animationDuration = (7 + Math.random() * 9) + 's';
+  document.body.appendChild(particle);
+}
+
+// Automatically update copyright year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
