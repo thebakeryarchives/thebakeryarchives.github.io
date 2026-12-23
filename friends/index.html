@@ -1,1 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>A Little Gold in the World</title>
+  <style>
+    :root {
+      --gold: #d8b66a;
+      --pale-gold: #f4e2ad;
+      --ink: #080808;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      color: #f7f0df;
+      background: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .backdrop {
+      position: fixed; inset: 0; z-index: -3;
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.34) saturate(.72);
+    }
+    .veil {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse at center, rgba(8,8,8,.16), rgba(0,0,0,.72)),
+        linear-gradient(135deg, rgba(5,5,5,.48), rgba(31,23,9,.26));
+    }
+    .grain {
+      pointer-events: none; position: fixed; inset: 0; z-index: 5; opacity: .11;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+    }
+    main {
+      min-height: 100vh; position: relative; display: grid; place-items: center;
+      padding: 7rem 2rem 5rem; text-align: center;
+    }
+    .intro { max-width: 760px; position: relative; z-index: 2; pointer-events: none; }
+    .eyebrow {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .42em;
+      font: 10px/1.8 Arial, sans-serif; margin-bottom: 1.5rem;
+    }
+    h1 {
+      margin: 0; font-weight: 400; font-size: clamp(2.5rem, 7vw, 5.8rem);
+      letter-spacing: .025em; line-height: 1.05;
+      color: var(--pale-gold);
+      text-shadow: 0 2px 28px rgba(0,0,0,.8);
+    }
+    .ornament { color: var(--gold); font-size: 1.3rem; margin: 1.5rem 0; letter-spacing: .5em; }
+    .message {
+      max-width: 570px; margin: 0 auto; color: rgba(255,248,230,.86);
+      font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.9;
+      text-shadow: 0 2px 12px #000;
+    }
+    .hint {
+      margin-top: 2rem; color: rgba(232,207,151,.76);
+      font: 9px Arial, sans-serif; letter-spacing: .25em; text-transform: uppercase;
+    }
+    .name-field { position: absolute; inset: 0; overflow: hidden; }
+    .friend {
+      position: absolute; z-index: 3; border: 1px solid rgba(216,182,106,.55);
+      border-radius: 999px; padding: .7rem 1.15rem;
+      color: var(--pale-gold); background: rgba(9,8,6,.44);
+      box-shadow: 0 5px 28px rgba(0,0,0,.26), inset 0 0 18px rgba(216,182,106,.06);
+      backdrop-filter: blur(7px); cursor: grab; user-select: none;
+      font-size: clamp(.85rem, 1.3vw, 1.05rem); letter-spacing: .08em;
+      transition: background .25s, border-color .25s, box-shadow .25s, transform .25s;
+      touch-action: none;
+    }
+    .friend:hover, .friend:focus-visible {
+      outline: none; background: rgba(88,66,25,.58);
+      border-color: var(--pale-gold); box-shadow: 0 0 24px rgba(216,182,106,.25);
+    }
+    .friend:active { cursor: grabbing; }
+    .friend.popped { background: rgba(143,105,36,.72); box-shadow: 0 0 30px rgba(216,182,106,.45); }
+    .footer {
+      position: fixed; bottom: 1.4rem; left: 0; right: 0; z-index: 4;
+      text-align: center; color: rgba(216,182,106,.65);
+      font: 9px Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      main { padding: 6rem 1.2rem 4rem; }
+      .friend { padding: .55rem .8rem; font-size: .78rem; }
+      .message { max-width: 330px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <video class="backdrop" autoplay muted loop playsinline>
+    <source src="fixed.mp4" type="video/mp4">
+  </video>
+  <div class="veil"></div>
+  <div class="grain"></div>
+
+  <main>
+    <section class="intro" aria-label="A message about friendship">
+      <div class="eyebrow">A small tribute to good company</div>
+      <h1>Life is richer<br>with friends.</h1>
+      <div class="ornament">✦ &nbsp; ✧ &nbsp; ✦</div>
+      <p class="message">
+        Some people make the ordinary days brighter, the difficult days lighter,
+        and the little moments worth remembering. Wherever life takes us,
+        I’m grateful our paths crossed. Here’s to the laughter, the memories,
+        and the many moments still waiting to happen.
+      </p>
+      <div class="hint">Click a name and give it a little nudge</div>
+    </section>
+    <div class="name-field" id="nameField" aria-label="Floating friends' names">
+      <button class="friend" style="left:8%;top:18%">Xeni</button>
+      <button class="friend" style="left:43%;top:12%">Jimithy</button>
+      <button class="friend" style="left:76%;top:22%">Sonny</button>
+      <button class="friend" style="left:15%;top:70%">Tidus</button>
+      <button class="friend" style="left:79%;top:68%">Victor</button>
+      <button class="friend" style="left:31%;top:83%">JrLuck</button>
+      <button class="friend" style="left:62%;top:82%">Moretti</button>
+      <button class="friend" style="left:4%;top:44%">Snow</button>
+      <button class="friend" style="left:88%;top:44%">Snake</button>
+      <button class="friend" style="left:49%;top:91%">Eazy</button>
+    </div>
+  </main>
+  <div class="footer">A little gold, for the people who make life golden</div>
+
+  <script>
+    const field = document.getElementById('nameField');
+    const names = [...field.querySelectorAll('.friend')];
+    let active = null;
+    let offsetX = 0, offsetY = 0, moved = false;
+
+    names.forEach((name, index) => {
+      name.addEventListener('pointerdown', (event) => {
+        active = name;
+        moved = false;
+        const rect = name.getBoundingClientRect();
+        offsetX = event.clientX - rect.left;
+        offsetY = event.clientY - rect.top;
+        name.setPointerCapture(event.pointerId);
+        name.style.zIndex = 10;
+      });
+
+      name.addEventListener('pointermove', (event) => {
+        if (active !== name) return;
+        const bounds = field.getBoundingClientRect();
+        const x = event.clientX - bounds.left - offsetX;
+        const y = event.clientY - bounds.top - offsetY;
+        if (Math.abs(event.movementX) + Math.abs(event.movementY) > 1) moved = true;
+        if (moved) {
+          name.style.left = `${Math.max(0, Math.min(bounds.width - name.offsetWidth, x))}px`;
+          name.style.top = `${Math.max(0, Math.min(bounds.height - name.offsetHeight, y))}px`;
+        }
+      });
+
+      name.addEventListener('pointerup', () => {
+        if (active !== name) return;
+        if (!moved) {
+          name.classList.add('popped');
+          const bounds = field.getBoundingClientRect();
+          const rect = name.getBoundingClientRect();
+          const dx = (Math.random() - .5) * Math.min(180, bounds.width * .32);
+          const dy = (Math.random() - .5) * Math.min(130, bounds.height * .25);
+          const left = rect.left - bounds.left + dx;
+          const top = rect.top - bounds.top + dy;
+          name.style.left = `${Math.max(0, Math.min(bounds.width - name.offsetWidth, left))}px`;
+          name.style.top = `${Math.max(0, Math.min(bounds.height - name.offsetHeight, top))}px`;
+          setTimeout(() => name.classList.remove('popped'), 450);
+        }
+        active = null;
+        name.style.zIndex = 3;
+      });
+      name.addEventListener('pointercancel', () => { active = null; name.style.zIndex = 3; });
+    });
+  </script>
+  
+<style>
+#glitterCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+</style>
+
+<canvas id="glitterCanvas"></canvas>
+
+<script>
+const glitterCanvas = document.getElementById("glitterCanvas");
+const glitterCtx = glitterCanvas.getContext("2d");
+
+let glitterParticles = [];
+let backgroundGlitter = [];
+
+function resizeGlitter() {
+    const dpr = window.devicePixelRatio || 1;
+
+    glitterCanvas.width = window.innerWidth * dpr;
+    glitterCanvas.height = window.innerHeight * dpr;
+
+    glitterCanvas.style.width = window.innerWidth + "px";
+    glitterCanvas.style.height = window.innerHeight + "px";
+
+    glitterCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeGlitter();
+window.addEventListener("resize", resizeGlitter);
+
+// Create background glitter
+for (let i = 0; i < 110; i++) {
+    backgroundGlitter.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.4 + 0.1,
+        phase: Math.random() * 6.28
+    });
+}
+
+// Create glitter behind the cursor
+window.addEventListener("pointermove", function(e) {
+    if (e.pointerType === "touch") return;
+
+    for (let i = 0; i < 4; i++) {
+        glitterParticles.push({
+            x: e.clientX + (Math.random() - 0.5) * 15,
+            y: e.clientY + (Math.random() - 0.5) * 15,
+            size: Math.random() * 3 + 1,
+            life: 1,
+            decay: Math.random() * 0.025 + 0.015,
+            dx: (Math.random() - 0.5) * 1.5,
+            dy: (Math.random() - 0.5) * 1.5
+        });
+    }
+});
+
+function sparkle(x, y, size, opacity) {
+    glitterCtx.save();
+    glitterCtx.globalAlpha = opacity;
+    glitterCtx.translate(x, y);
+
+    glitterCtx.shadowBlur = 12;
+    glitterCtx.shadowColor = "#e5bd68";
+    glitterCtx.strokeStyle = "#f4dfaa";
+    glitterCtx.lineWidth = 0.8;
+
+    glitterCtx.beginPath();
+    glitterCtx.moveTo(-size, 0);
+    glitterCtx.lineTo(size, 0);
+    glitterCtx.moveTo(0, -size);
+    glitterCtx.lineTo(0, size);
+    glitterCtx.stroke();
+
+    glitterCtx.fillStyle = "#fff3cf";
+    glitterCtx.beginPath();
+    glitterCtx.arc(0, 0, size * 0.3, 0, Math.PI * 2);
+    glitterCtx.fill();
+
+    glitterCtx.restore();
+}
+
+function animateGlitter() {
+    glitterCtx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    // Background particles
+    backgroundGlitter.forEach(p => {
+        p.y -= p.speed;
+        p.phase += 0.035;
+
+        if (p.y < -5) {
+            p.y = window.innerHeight + 5;
+            p.x = Math.random() * window.innerWidth;
+        }
+
+        const opacity = 0.2 + (Math.sin(p.phase) + 1) * 0.35;
+
+        sparkle(p.x, p.y, p.size, opacity);
+    });
+
+    // Cursor particles
+    glitterParticles = glitterParticles.filter(p => p.life > 0);
+
+    glitterParticles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life -= p.decay;
+
+        sparkle(p.x, p.y, p.size, p.life);
+    });
+
+    requestAnimationFrame(animateGlitter);
+}
+
+animateGlitter();
+</script>
+
+</body>
+</html>
 
